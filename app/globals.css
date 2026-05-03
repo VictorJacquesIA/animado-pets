@@ -2,26 +2,96 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* shadcn/ui tokens mapeados para o tema Animado Pets */
+    --background: 290 100% 99%;       /* cream #FDF8FF */
+    --foreground: 291 25% 14%;        /* dark #2D1B2E */
+
+    --card: 0 0% 100%;
+    --card-foreground: 291 25% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 291 25% 14%;
+
+    --primary: 326 100% 56%;          /* pink #FF1D8E */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 52 73% 59%;          /* yellow #E5D84A */
+    --secondary-foreground: 291 25% 14%;
+
+    --muted: 313 100% 92%;            /* pink-light #FFD6EC */
+    --muted-foreground: 291 24% 36%;  /* dark-mid #6B4C6E */
+
+    --accent: 146 43% 49%;            /* green #4CAF7D */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 313 50% 88%;
+    --input: 313 50% 88%;
+    --ring: 326 100% 56%;             /* pink */
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 291 25% 14%;        /* dark #2D1B2E */
+    --foreground: 290 100% 99%;       /* cream */
+
+    --card: 291 20% 18%;
+    --card-foreground: 290 100% 99%;
+
+    --popover: 291 20% 18%;
+    --popover-foreground: 290 100% 99%;
+
+    --primary: 326 100% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 52 73% 59%;
+    --secondary-foreground: 291 25% 14%;
+
+    --muted: 291 24% 22%;
+    --muted-foreground: 313 50% 70%;
+
+    --accent: 146 43% 49%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 291 24% 28%;
+    --input: 291 24% 28%;
+    --ring: 326 100% 56%;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Gradiente brand Animado Pets */
+  .gradient-brand {
+    background: linear-gradient(135deg, #FF1D8E 0%, #D4167A 100%);
+  }
+
+  .gradient-brand-soft {
+    background: linear-gradient(135deg, #FFD6EC 0%, #FDF8FF 100%);
   }
 }
